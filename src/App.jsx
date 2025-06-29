@@ -1,30 +1,30 @@
 import './App.css'
-import { BrowserRouter as Router, Routes, Route} from 'react-router-dom';
-import Layout from './components/Layout';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Provider } from 'react-redux';
+
 import Home from './pages/Home';
-import Menu from './pages/Menu';
+import Layout from './components/Layout';
 import Cart from './pages/Cart';
 import Order from './pages/Order';
-import { CartProvider } from './context/CartContext';
+import Menu from './pages/Menu';
 
+import store from './redux/store';
 
 function App() {
-
-
   return (
-    <CartProvider>
+    <Provider store={store}>
       <Router>
         <Routes>
           <Route path="/" element={<Layout />}>
             <Route index element={<Home />} />
-            <Route path="menu" element={<Menu />} />
-            <Route path="cart" element={<Cart />} />
-            <Route path="order" element={<Order />} />
+            <Route path="/menu" element={<Menu />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/order" element={<Order />} />
           </Route>
         </Routes>
       </Router>
-    </CartProvider>
-  )
+    </Provider>
+  );
 }
 
-export default App
+export default App;

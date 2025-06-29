@@ -1,19 +1,24 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useCart } from '../context/CartContext';
+import { useDispatch, useSelector } from 'react-redux';
+import { setUserName } from '../redux/cartSlice';
+
 
 function Home() {
-  const { userName, setUserName } = useCart();
-  const [inputField, setInputField] = useState(userName);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-  const handleInput = (e) => {
+  const storedName = useSelector((state) => state.cart.userName);
+  const [inputField, setInputField] = useState(storedName);
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (inputField.trim() !== "") {
-      setUserName(inputField.trim()); 
+    if (inputField.trim()) {
+      dispatch(setUserName(inputField.trim()));
       navigate("/menu");
     }
-  }
+  };
+
   return (
     <div className="flex items-center justify-center px-36 py-36 bg-gray-100 dark:bg-gray-900">
       <div className="max-w-xl text-center space-y-4">
@@ -28,8 +33,9 @@ function Home() {
         </p>
 
         <form
-          onSubmit={handleInput}
-          className="flex flex-col items-center gap-4 justify-center">
+          onSubmit={handleSubmit}
+          className="flex flex-col items-center gap-4 justify-center"
+        >
           <input
             type="text"
             value={inputField}
@@ -44,8 +50,6 @@ function Home() {
             >
               Start Ordering...
             </button>
-
-
           )}
         </form>
       </div>
