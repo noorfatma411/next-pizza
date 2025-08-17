@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
 import { useDispatch, useSelector } from 'react-redux';
 import { setSearchItem } from '../redux/cartSlice'; 
+import { Link } from 'react-router-dom';
 
 function Header() {
     const [darkMode, setDarkMode] = useState(false);
@@ -55,6 +56,9 @@ function Header() {
                         onChange={handleChange}
                         placeholder='Search order #'
                     />
+                </div>
+                <div>
+                    <Link to="/login" className='rounded-full px-6 py-2 m-3 text-gray-600 hover:bg-amber-200 bg-yellow-100'>Login</Link>
                 </div>
             </div>
         </header>

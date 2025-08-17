@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { clearCart, setUserName } from '../redux/cartSlice';
 import { useNavigate } from 'react-router-dom';
@@ -7,11 +7,12 @@ function Order() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
-    // Redux store state
+    const isLoggedIn = useSelector((state) => state.auth.isLoggedIn);
+    const loggedInUser = useSelector((state) => state.auth.user);
+
     const userName = useSelector((state) => state.cart.userName);
     const cartItems = Object.values(useSelector((state) => state.cart.items));
 
-    // Local state
     const [address, setAddress] = useState('');
     const [locError, setLocError] = useState(null);
     const [loadingLocation, setLoadingLocation] = useState(false);
@@ -23,7 +24,17 @@ function Order() {
         0
     );
 
-  
+
+    useEffect(() => {
+        if (!isLoggedIn) {
+            navigate('/login');
+        } else {
+            if (loggedInUser?.username && !userName) {
+                dispatch(setUserName(loggedInUser.username));
+            }
+        }
+    }, [isLoggedIn, loggedInUser, navigate, dispatch, userName]);
+
     const handleGetLocation = () => {
         if (!navigator.geolocation) {
             setLocError('Geolocation is not supported by your browser.');
@@ -42,10 +53,10 @@ function Order() {
                     );
                     const data = await response.json();
 
-                    const address = data.address;
-                    const city = address.city || address.town || address.village || '';
-                    const state = address.state || '';
-                    const country = address.country || '';
+                    const addressData = data.address;
+                    const city = addressData.city || addressData.town || addressData.village || '';
+                    const state = addressData.state || '';
+                    const country = addressData.country || '';
 
                     const formatted = `${city}, ${state}, ${country}`;
                     setAddress(formatted);
@@ -92,7 +103,7 @@ function Order() {
 
             <form className="space-y-4">
                 <div>
-                    <p className="mb-1 text-gray-600">First Name</p>
+                    <p className="mb-1 text-gray-600">Name</p>
                     <input
                         value={userName}
                         onChange={(e) => dispatch(setUserName(e.target.value))}
